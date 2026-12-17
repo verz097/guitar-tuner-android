@@ -1,0 +1,27 @@
+[package]
+name = "guitar-tuner-android"
+version = "1.4.0"
+edition = "2021"
+description = "Гитарный тюнер для Android: эталонные тоны, строи и живой микрофон, целиком на Rust"
+license = "MIT"
+
+[lib]
+name = "guitartuner"
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.38", default-features = false, features = [
+    "glow",
+    "android-native-activity",
+] }
+android-activity = { version = "0.6", default-features = false, features = ["native-activity"] }
+jni = "0.21"
+android_logger = "0.15"
+log = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+strip = true
+panic = "abort"
+codegen-units = 1
